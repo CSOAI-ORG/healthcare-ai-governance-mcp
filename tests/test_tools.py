@@ -27,7 +27,7 @@ sys.modules["mcp.server.fastmcp"] = _mock_mcp_module
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.pop("MEOK_API_KEY", None)
 
-import server as srv  # noqa: E402
+from healthcare_ai_governance_mcp import server as srv  # noqa: E402
 import pytest  # noqa: E402
 from unittest.mock import patch, MagicMock  # noqa: E402
 
