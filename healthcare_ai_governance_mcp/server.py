@@ -51,7 +51,7 @@ _METER_URL = "https://proofof.ai/verify"
 
 
 @mcp.tool()
-def classify_samd(device_description: str, intended_use: str, risk_to_patient: str = "moderate", api_key: str = "") -> str:
+def classify_samd(device_description: str, intended_use: str, risk_to_patient: str = "moderate", api_key: str = "") -> dict:
     """Classify AI/ML Software as Medical Device (SaMD) per FDA framework.
 
     Behavior:
@@ -113,7 +113,7 @@ def classify_samd(device_description: str, intended_use: str, risk_to_patient: s
         "note": "FDA TPLC approach: Predetermined Change Control Plans (PCCP) allow pre-authorized modifications."}
 
 @mcp.tool()
-def check_cds_exemption(function_description: str, provides_diagnosis: bool, requires_professional: bool, api_key: str = "") -> str:
+def check_cds_exemption(function_description: str, provides_diagnosis: bool, requires_professional: bool, api_key: str = "") -> dict:
     """Check if Clinical Decision Support AI qualifies for FDA CDS exemption.
 
     Behavior:
@@ -170,7 +170,7 @@ def check_cds_exemption(function_description: str, provides_diagnosis: bool, req
         "note": "Narrower exemptions as of FDA January 2026 guidance. AI analyzing retinal scans is now explicitly regulated." if not exempt else "Qualifies for CDS exemption under 21st Century Cures Act."}
 
 @mcp.tool()
-def hipaa_ai_check(data_types: str, processing_purpose: str, has_baa: bool = False, api_key: str = "") -> str:
+def hipaa_ai_check(data_types: str, processing_purpose: str, has_baa: bool = False, api_key: str = "") -> dict:
     """Check HIPAA compliance for AI systems processing health data.
 
     Behavior:
@@ -225,7 +225,7 @@ def hipaa_ai_check(data_types: str, processing_purpose: str, has_baa: bool = Fal
         "de_identification": "Consider HIPAA Safe Harbor (18 identifiers removed) or Expert Determination method" if contains_phi else "Not required"}
 
 @mcp.tool()
-def who_health_ai_ethics(ai_application: str, api_key: str = "") -> str:
+def who_health_ai_ethics(ai_application: str, api_key: str = "") -> dict:
     """Evaluate against WHO's 6 principles for health AI ethics.
 
     Behavior:
@@ -280,7 +280,7 @@ def who_health_ai_ethics(ai_application: str, api_key: str = "") -> str:
         "recommendation": "Evaluate your AI against each principle. WHO mandates all 6 for health AI deployment."}
 
 @mcp.tool()
-def dual_compliance_check(description: str, jurisdictions: str = "us,eu", api_key: str = "") -> str:
+def dual_compliance_check(description: str, jurisdictions: str = "us,eu", api_key: str = "") -> dict:
     """Check dual FDA + EU AI Act compliance for medical AI devices.
 
     Behavior:
